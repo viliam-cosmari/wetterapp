@@ -1,0 +1,39 @@
+@use "mixins" as *;
+@use "variables" as *;
+@use "detailView" as *;
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  @include largeScreens {
+    background-color: $page-background;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+}
+
+#app {
+  background:
+    linear-gradient(0deg, $list-glow 0, $list-glow-fade 65%),
+    linear-gradient(0deg, $list-top 30%, $background-list 70%);
+  color: $text-color;
+  padding: 1rem;
+  min-height: 100vh;
+  font-family: inter, sans-serif;
+
+  @include largeScreens {
+    width: 400px;
+    height: 900px;
+    min-height: unset;
+    overflow: auto;
+    border-radius: $border-radius;
+    box-shadow: $box-shadow;
+  }
+}
