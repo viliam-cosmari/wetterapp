@@ -1,4 +1,5 @@
 @use "mixins" as *;
+@use "loading" as *;
 @use "variables" as *;
 @use "detailView" as *;
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
@@ -30,7 +31,7 @@ body {
 
   @include largeScreens {
     width: 400px;
-    height: 900px;
+    height: $max-height-desktop;
     min-height: unset;
     overflow: auto;
     border-radius: $border-radius;
