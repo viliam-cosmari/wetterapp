@@ -1,9 +1,10 @@
+import { getForecastWeather } from "./fetching";
 import { rootElement } from "./main";
 
-export function loadDetailView(weather) {
+export async function loadDetailView(city) {
   // loaded screen anzeigen
-  // daten fetchen
-  renderDetailView(weather);
+  const weatherData = await getForecastWeather(city);
+  renderDetailView(weatherData);
   // eventlistener registrieren
 }
 
