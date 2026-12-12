@@ -31,9 +31,38 @@
 }
 
 .today-forecast {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   background: $card-background;
   border: 1px solid $card-border;
   border-radius: $border-radius;
   padding: $spacing;
   margin-top: 1.5rem;
+
+  &__conditions {
+    border-bottom: 1px solid $card-border;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  &__hours {
+    width: 100%;
+    display: flex;
+    overflow-x: scroll;
+    gap: 1.5rem;
+
+    &::-webkit-scrollbar {
+      width: 0;
+    }
+  }
+}
+
+.hourly-forecast {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  margin-bottom: 1rem;
 }
