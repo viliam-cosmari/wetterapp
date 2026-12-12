@@ -33,7 +33,6 @@ function getTodayForecastHTML(todayConditions) {
   const hourlyForecastHTML = todayConditions.forecast.forecastday[0].hour
     .map(getHourHTML)
     .join("");
-  console.log(hourlyForecastHTML);
 
   return `<div class="today-forecast">
              <p class="today-forecast__conditions"> Heute
@@ -46,8 +45,10 @@ function getTodayForecastHTML(todayConditions) {
 }
 
 function getHourHTML(hourData) {
+  const hour = hourData.time.split(" ")[1].split(":")[0];
+  console.log(hourData);
   return `<div class="hourly-forecast">
-            <span class="hourly-forecast__time">${hourData.time}</span>
+            <span class="hourly-forecast__time">${hour} Uhr</span>
             <img src="${hourData.condition.icon}" alt="Wetter Icon" class="hourly-forecast__icon" />
             <span class="hourly-forecast__temperature">${Math.round(hourData.temp_c)}°</span>
          </div>`;
