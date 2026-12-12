@@ -27,19 +27,25 @@ function getHeaderHTML(headerData) {
 }
 
 function getTodayForecastHTML(todayConditions) {
-  const splitHour = new Date().getHours();
+  const currentHour = new Date().getHours();
   const currentHourForecast =
-    todayConditions.forecast.forecastday[0].hour[splitHour];
+    todayConditions.forecast.forecastday[0].hour[currentHour];
+
   return `<div class="today-forecast">
              <p class="today-forecast__conditions"> Heute
                 ${todayConditions.forecast.forecastday[0].day.condition.text}. Wind bis zu ${todayConditions.forecast.forecastday[0].day.maxwind_kph} km/h.
              </p>
             <div class="today-forecast__hours">
-                <div class="hourly-forecast">
-                    <span class="hourly-forecast__time">${currentHourForecast.time}</span>
-                    <img src="${currentHourForecast.condition.icon}" alt="Wetter Icon" class="hourly-forecast__icon" />
-                    <span class="hourly-forecast__temperature">${Math.round(currentHourForecast.temp_c)}°</span>
-                </div>
+                ${getHourHTML(currentHourForecast)}
             </div>
         </div>`;
+}
+
+function getHourHTML(hourData) {
+  return `    <div class="hourly-forecast">
+                    <span class="hourly-forecast__time">${hourData.time}</span>
+                    <img src="${hourData.condition.icon}" alt="Wetter Icon" class="hourly-forecast__icon" />
+                    <span class="hourly-forecast__temperature">${Math.round(hourData.temp_c)}°</span>
+                </div>
+            `;
 }
