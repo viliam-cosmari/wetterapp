@@ -26,17 +26,19 @@ function getHeaderHTML(headerData) {
         </div>`;
 }
 
-function getTodayForecastHTML(todayConditions) {
+function getTodayForecastHTML(forecastData) {
+  const twoDayForecast = forecastData.forecast.forecastday[0].hour.concat(
+    forecastData.forecast.forecastday[1].hour,
+  );
+
   const hourNow = new Date().getHours();
-  const currentHourForecast =
-    todayConditions.forecast.forecastday[0].hour[hourNow];
-  const hourlyForecastHTML = todayConditions.forecast.forecastday[0].hour
-    .slice(hourNow)
+  const hourlyForecastHTML = twoDayForecast
+    .slice(hourNow, hourNow + 24)
     .map(getHourHTML)
     .join("");
   return `<div class="today-forecast">
              <p class="today-forecast__conditions"> Heute
-                ${todayConditions.forecast.forecastday[0].day.condition.text}. Wind bis zu ${todayConditions.forecast.forecastday[0].day.maxwind_kph} km/h.
+                ${forecastData.forecast.forecastday[0].day.condition.text}. Wind bis zu ${forecastData.forecast.forecastday[0].day.maxwind_kph} km/h.
              </p>
             <div class="today-forecast__hours">
                 ${hourlyForecastHTML}
