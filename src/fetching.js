@@ -7,6 +7,7 @@ export async function getForecastWeather(location) {
   );
 
   const weatherData = await response.json();
+  console.log(weatherData);
 
   return weatherData;
 }

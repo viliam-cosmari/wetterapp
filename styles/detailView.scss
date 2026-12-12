@@ -29,3 +29,11 @@
     font-weight: $font-medium;
   }
 }
+
+.today-forecast {
+  background: $card-background;
+  border: 1px solid $card-border;
+  border-radius: $border-radius;
+  padding: $spacing;
+  margin-top: 1.5rem;
+}

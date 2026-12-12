@@ -10,7 +10,8 @@ export async function loadDetailView(city) {
 }
 
 function renderDetailView(weatherForView) {
-  rootElement.innerHTML = getHeaderHTML(weatherForView);
+  rootElement.innerHTML =
+    getHeaderHTML(weatherForView) + getTodayForecastHTML(weatherForView);
 }
 
 function getHeaderHTML(headerData) {
@@ -23,4 +24,12 @@ function getHeaderHTML(headerData) {
                 <span class="current-weather__min-temperature">T:${Math.round(headerData.forecast.forecastday[0].day.mintemp_c)}°</span>
             </div>
         </div>`;
+}
+
+function getTodayForecastHTML(todayConditions) {
+  return `<div class="today-forecast">
+        <p class="today-forecast__conditions"> Heute
+          ${todayConditions.forecast.forecastday[0].day.condition.text}. Wind bis zu ${todayConditions.forecast.forecastday[0].day.maxwind_kph} km/h.
+        </p>
+      </div>`;
 }
