@@ -27,9 +27,9 @@ function getHeaderHTML(headerData) {
 }
 
 function getTodayForecastHTML(todayConditions) {
-  const currentHour = new Date().getHours();
+  const hourNow = new Date().getHours();
   const currentHourForecast =
-    todayConditions.forecast.forecastday[0].hour[currentHour];
+    todayConditions.forecast.forecastday[0].hour[hourNow];
   const hourlyForecastHTML = todayConditions.forecast.forecastday[0].hour
     .map(getHourHTML)
     .join("");
@@ -46,9 +46,12 @@ function getTodayForecastHTML(todayConditions) {
 
 function getHourHTML(hourData) {
   const hour = hourData.time.split(" ")[1].split(":")[0];
-  console.log(hourData);
+  const currentHour = new Date().getHours();
+  const entryHour = Number(hour);
+  const timeLabel = entryHour === currentHour ? "Jetzt" : `${hour} Uhr`;
+
   return `<div class="hourly-forecast">
-            <span class="hourly-forecast__time">${hour} Uhr</span>
+            <span class="hourly-forecast__time">${timeLabel}</span>
             <img src="${hourData.condition.icon}" alt="Wetter Icon" class="hourly-forecast__icon" />
             <span class="hourly-forecast__temperature">${Math.round(hourData.temp_c)}°</span>
          </div>`;
