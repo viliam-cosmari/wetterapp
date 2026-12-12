@@ -31,7 +31,7 @@ body {
 
   @include largeScreens {
     width: 400px;
-    height: $max-height-desktop;
+    height: 900px;
     min-height: unset;
     overflow: auto;
     border-radius: $border-radius;
