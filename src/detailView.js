@@ -31,9 +31,9 @@ function getTodayForecastHTML(todayConditions) {
   const currentHourForecast =
     todayConditions.forecast.forecastday[0].hour[hourNow];
   const hourlyForecastHTML = todayConditions.forecast.forecastday[0].hour
+    .slice(hourNow)
     .map(getHourHTML)
     .join("");
-
   return `<div class="today-forecast">
              <p class="today-forecast__conditions"> Heute
                 ${todayConditions.forecast.forecastday[0].day.condition.text}. Wind bis zu ${todayConditions.forecast.forecastday[0].day.maxwind_kph} km/h.
