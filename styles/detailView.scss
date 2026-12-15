@@ -65,3 +65,40 @@
   align-items: center;
   gap: 0.2rem;
 }
+
+.three-day-forecast {
+  display: flex;
+  flex-direction: column;
+  background: $card-background;
+  border: 1px solid $card-border;
+  border-radius: $border-radius;
+  padding: $spacing;
+  margin-top: 1.5rem;
+  gap: 1rem;
+
+  &__title {
+    border-bottom: 1px solid $card-border;
+    padding-bottom: 0.5rem;
+  }
+}
+
+.daily-forecast {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid $card-border;
+  padding-bottom: 0.3rem;
+
+  &__weekday {
+    width: 2.5rem;
+  }
+
+  &__icon {
+    width: 3rem;
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+}

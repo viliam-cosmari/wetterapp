@@ -11,7 +11,9 @@ export async function loadDetailView(city) {
 
 function renderDetailView(weatherForView) {
   rootElement.innerHTML =
-    getHeaderHTML(weatherForView) + getTodayForecastHTML(weatherForView);
+    getHeaderHTML(weatherForView) +
+    getTodayForecastHTML(weatherForView) +
+    getThreeDayForecastHTML(weatherForView);
 }
 
 function getHeaderHTML(headerData) {
@@ -57,4 +59,30 @@ function getHourHTML(hourData) {
             <img src="${hourData.condition.icon}" alt="Wetter Icon" class="hourly-forecast__icon" />
             <span class="hourly-forecast__temperature">${Math.round(hourData.temp_c)}°</span>
          </div>`;
+}
+
+function getThreeDayForecastHTML(forecastData) {
+  console.log(forecastData);
+  const dailyForecastHTML = forecastData.forecast.forecastday
+    .map(getDailyForecastHTML)
+    .join("");
+  return `<div class="three-day-forecast">
+              <p class="three-day-forecast__title">Vorhersage für die nächsten 3 Tage:</p>
+              <div class="three-day-forecast__days">${dailyForecastHTML}</div>
+          </div>`;
+}
+
+function getDailyForecastHTML(dayData, index) {
+  const weekday = new Date(dayData.date).toLocaleDateString("de-DE", {
+    weekday: "short",
+  });
+  const today = index === 0 ? "Heute" : `${weekday}`;
+
+  return `<div class="daily-forecast">
+              <span class="daily-forecast__weekday">${today}</span>
+              <img src="${dayData.day.condition.icon}" alt="dayData.day.condition.text" class="daily-forecast__icon" />
+              <span class="daily-forecast__highest-temp">H: ${Math.round(dayData.day.maxtemp_c)}°</span>
+              <span class="daily-forecast__lowest-temp">T: ${Math.round(dayData.day.mintemp_c)}°</span>
+              <span class="daily-forecast__wind">Wind ${dayData.day.maxwind_kph} km/h</span>
+          </div>`;
 }
