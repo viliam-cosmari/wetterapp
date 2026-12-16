@@ -89,7 +89,6 @@ function getDailyForecastHTML(dayData, index) {
 }
 
 function getStatsHTML(statsData) {
-  console.log(statsData);
   return `<div class="stats">
   ${getStatHTML("Feuchtigkeit", `${statsData.current.humidity}%`)}
   ${getStatHTML("Gefühlt", `${statsData.current.feelslike_c}°`)}
