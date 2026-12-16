@@ -2,6 +2,7 @@ import { getForecastWeather } from "./fetching";
 import { rootElement } from "./main";
 import { renderLoadingScreen } from "./loading";
 import { convertTo24Hour } from "./untils";
+import { getConditionImagePath } from "./conditions";
 
 export async function loadDetailView(city) {
   renderLoadingScreen(`Lade Wetter für ${city}...`);
@@ -16,9 +17,20 @@ function renderDetailView(weatherForView) {
     getTodayForecastHTML(weatherForView) +
     getThreeDayForecastHTML(weatherForView) +
     getStatsHTML(weatherForView);
+
+  const conditionImage = getConditionImagePath(
+    weatherForView.current.condition.code,
+    weatherForView.current.is_day !== 1,
+  );
+
+  if (conditionImage) {
+    rootElement.style = `--detail-condition-image: url(${conditionImage})`;
+    rootElement.classList.add("show-background");
+  }
 }
 
 function getHeaderHTML(headerData) {
+  console.log(headerData);
   return `<div class="current-weather">
             <h2 class="current-weather__location">${headerData.location.name}</h2>
             <h1 class="current-weather__temperature">${Math.round(headerData.current.temp_c)}°</h1>

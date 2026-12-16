@@ -36,5 +36,16 @@ body {
     overflow: auto;
     border-radius: $border-radius;
     box-shadow: $box-shadow;
+    &::-webkit-scrollbar {
+      width: 0;
+    }
+  }
+
+  &.show-background {
+    background:
+      linear-gradient(0deg, rgba(0, 0, 0, 02), rgba(0, 0, 0, 0.2)),
+      var(--detail-condition-image);
+    background-size: cover;
+    background-position: center;
   }
 }
