@@ -1,6 +1,7 @@
 import { getForecastWeather } from "./fetching";
 import { rootElement } from "./main";
 import { renderLoadingScreen } from "./loading";
+import { convertTo24Hour } from "./untils";
 
 export async function loadDetailView(city) {
   renderLoadingScreen(`Lade Wetter für ${city}...`);
@@ -13,7 +14,8 @@ function renderDetailView(weatherForView) {
   rootElement.innerHTML =
     getHeaderHTML(weatherForView) +
     getTodayForecastHTML(weatherForView) +
-    getThreeDayForecastHTML(weatherForView);
+    getThreeDayForecastHTML(weatherForView) +
+    getStatsHTML(weatherForView);
 }
 
 function getHeaderHTML(headerData) {
@@ -62,7 +64,6 @@ function getHourHTML(hourData) {
 }
 
 function getThreeDayForecastHTML(forecastData) {
-  console.log(forecastData);
   const dailyForecastHTML = forecastData.forecast.forecastday
     .map(getDailyForecastHTML)
     .join("");
@@ -76,13 +77,32 @@ function getDailyForecastHTML(dayData, index) {
   const weekday = new Date(dayData.date).toLocaleDateString("de-DE", {
     weekday: "short",
   });
-  const today = index === 0 ? "Heute" : `${weekday}`;
+  const dayLabel = index === 0 ? "Heute" : `${weekday}`;
 
   return `<div class="daily-forecast">
-              <span class="daily-forecast__weekday">${today}</span>
+              <span class="daily-forecast__weekday">${dayLabel}</span>
               <img src="${dayData.day.condition.icon}" alt="dayData.day.condition.text" class="daily-forecast__icon" />
               <span class="daily-forecast__highest-temp">H: ${Math.round(dayData.day.maxtemp_c)}°</span>
               <span class="daily-forecast__lowest-temp">T: ${Math.round(dayData.day.mintemp_c)}°</span>
               <span class="daily-forecast__wind">Wind ${dayData.day.maxwind_kph} km/h</span>
           </div>`;
+}
+
+function getStatsHTML(statsData) {
+  console.log(statsData);
+  return `<div class="stats">
+  ${getStatHTML("Feuchtigkeit", `${statsData.current.humidity}%`)}
+  ${getStatHTML("Gefühlt", `${statsData.current.feelslike_c}°`)}
+  ${getStatHTML("Sonnenaufgang", `${convertTo24Hour(statsData.forecast.forecastday[0].astro.sunrise)} Uhr`)}
+  ${getStatHTML("Sonnenuntergang", `${convertTo24Hour(statsData.forecast.forecastday[0].astro.sunset)} Uhr`)}
+  ${getStatHTML("Niederschlag", `${statsData.forecast.forecastday[0].day.totalprecip_mm} mm`)}
+  ${getStatHTML("UV-Index", `${statsData.forecast.forecastday[0].day.uv}`)}
+          </div>`;
+}
+
+function getStatHTML(title, value) {
+  return `<div class="stat">
+              <span class="stat__title">${title}</span>
+              <span class="stat__value">${value}</span>
+            </div>`;
 }
