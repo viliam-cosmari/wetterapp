@@ -3,16 +3,21 @@ import { rootElement } from "./main";
 import { renderLoadingScreen } from "./loading";
 import { convertTo24Hour } from "./untils";
 import { getConditionImagePath } from "./conditions";
+import { loadMainMenu } from "./mainMenu";
+import { addFavorite } from "./favorites";
+import { isFavorite } from "./favorites";
 
 export async function loadDetailView(city) {
   renderLoadingScreen(`Lade Wetter für ${city}...`);
   const weatherData = await getForecastWeather(city);
   renderDetailView(weatherData);
-  // eventlistener registrieren
+  registerEventListeners(weatherData);
 }
 
 function renderDetailView(weatherForView) {
   rootElement.innerHTML =
+    getBackButtonHTML(weatherForView) +
+    getFavoriteButtonHTML(weatherForView) +
     getHeaderHTML(weatherForView) +
     getTodayForecastHTML(weatherForView) +
     getThreeDayForecastHTML(weatherForView) +
@@ -30,7 +35,6 @@ function renderDetailView(weatherForView) {
 }
 
 function getHeaderHTML(headerData) {
-  console.log(headerData);
   return `<div class="current-weather">
             <h2 class="current-weather__location">${headerData.location.name}</h2>
             <h1 class="current-weather__temperature">${Math.round(headerData.current.temp_c)}°</h1>
@@ -89,6 +93,7 @@ function getDailyForecastHTML(dayData, index) {
   const weekday = new Date(dayData.date).toLocaleDateString("de-DE", {
     weekday: "short",
   });
+
   const dayLabel = index === 0 ? "Heute" : `${weekday}`;
 
   return `<div class="daily-forecast">
@@ -116,4 +121,30 @@ function getStatHTML(title, value) {
               <span class="stat__title">${title}</span>
               <span class="stat__value">${value}</span>
             </div>`;
+}
+
+function getBackButtonHTML(weatherForView) {
+  return `<button class="back-button">Zurück</button>`;
+}
+
+function getFavoriteButtonHTML(weatherData) {
+  if (isFavorite(weatherData.location.name)) {
+    return "";
+  }
+  return `<button class="favorite-button">Favorite</button>`;
+}
+
+function registerEventListeners(weatherData) {
+  const backButton = document.querySelector(".back-button");
+  const favoriteButton = document.querySelector(".favorite-button");
+
+  backButton.addEventListener("click", () => {
+    loadMainMenu();
+  });
+
+  if (favoriteButton) {
+    favoriteButton.addEventListener("click", () => {
+      addFavorite(weatherData.location.name);
+    });
+  }
 }

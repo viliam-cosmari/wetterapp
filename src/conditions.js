@@ -33,6 +33,11 @@ const CONDITION_IMAGES = [
     night: "night/foggy_night.jpg",
   },
   {
+    code: 1036,
+    day: "day/foggy_day.jpg",
+    night: "night/foggy_night.jpg",
+  },
+  {
     code: 1063,
     day: "day/rain_day.jpg",
     night: "night/rain_night.jpg",

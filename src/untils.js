@@ -7,7 +7,7 @@ export function convertTo24Hour(time) {
   }
 
   if (modifier === "PM") {
-    hours = parseInt(hours, 10) + 12;
+    hours = Number(hours) + 12;
   }
 
   return `${String(hours).padStart(2, "0")}:${minutes}`;

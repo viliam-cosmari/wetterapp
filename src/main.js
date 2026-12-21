@@ -1,5 +1,7 @@
+import { loadMainMenu } from "./mainMenu";
 import { loadDetailView } from "./detailView";
 
 export const rootElement = document.getElementById("app");
 
-loadDetailView("Varadero");
+loadMainMenu();
+// loadDetailView("Chisinau");
