@@ -52,6 +52,7 @@
 
 .city {
   display: grid;
+  flex: 1;
   grid-template-columns: 1fr auto;
   border: 1px solid $card-border;
   border-radius: $border-radius;
@@ -91,10 +92,22 @@
   }
 }
 
-.delete-button {
-  display: none;
+.city-wrapper {
+  display: flex;
+  gap: 2rem;
 }
 
+.delete-button {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.delete-button svg {
+  width: 2.5rem;
+  color: $danger;
+}
 .main-menu.edit-mode .delete-button {
   display: block;
 }
