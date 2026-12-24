@@ -22,7 +22,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
+    min-height: 100dvh;
   }
 }
 
@@ -32,7 +32,7 @@ body {
     linear-gradient(0deg, $list-top 30%, $background-list 70%);
   color: $text-color;
   padding: 1rem;
-  min-height: 100vh;
+  min-height: 100dvh;
   font-family: inter, sans-serif;
 
   @include largeScreens {
