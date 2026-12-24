@@ -10,3 +10,13 @@ export async function getForecastWeather(location) {
 
   return weatherData;
 }
+
+export async function searchCities(query) {
+  const response = await fetch(
+    `${API_BASE_URL}/search.json?key=${API_KEY}&q=${query}`,
+  );
+
+  const searchData = await response.json();
+
+  return searchData;
+}

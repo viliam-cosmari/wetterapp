@@ -4,4 +4,4 @@ import { loadDetailView } from "./detailView";
 export const rootElement = document.getElementById("app");
 
 loadMainMenu();
-// loadDetailView("Miami");
+// loadDetailView("FRA");

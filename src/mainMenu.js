@@ -1,9 +1,10 @@
 import { getConditionImagePath } from "./conditions";
 import { loadDetailView } from "./detailView";
-import { getForecastWeather } from "./fetching";
+import { getForecastWeather, searchCities } from "./fetching";
 import { renderLoadingScreen } from "./loading";
 import { rootElement } from "./main";
 import { getFavorites, removeFavorite } from "./favorites";
+import { Container } from "postcss";
 
 export async function loadMainMenu() {
   rootElement.classList.remove("show-background");
@@ -17,6 +18,7 @@ export function renderMainMenu(data) {
  
 ${getMenuHeaderHTML()}
 ${getCityListHTML(data)}
+
   
   </div>`;
 
@@ -36,6 +38,7 @@ function getMenuHeaderHTML() {
         placeholder="Tippe Stadt ein ..."
         class="main-menu__search-input"
         />
+        <div class="main-menu__search-results"></div>
     </div>`;
 }
 
@@ -88,11 +91,53 @@ function getCityListHTML(data) {
     </div>`;
 }
 
+function getSearchResultsHTML(results) {
+  const resultsList = [];
+
+  for (let result of results) {
+    const resultHTML = `
+    <div class="search-result" data-city-name="${result.name}">
+        <h3 class="search-result__name">${result.name}</h3>
+        <p class="search-result__country">${result.country}</p>
+    </div>`;
+
+    resultsList.push(resultHTML);
+  }
+
+  const resultListText = resultsList.join("");
+  return resultListText;
+}
+
 function registerEventListener() {
   const cities = document.querySelectorAll(".city");
   const deleteButtons = document.querySelectorAll(".delete-button");
   const editMenu = document.querySelector(".main-menu__edit");
   const menu = document.querySelector(".main-menu");
+  const searchInput = document.querySelector(".main-menu__search-input");
+  const searchResults = document.querySelector(".main-menu__search-results");
+
+  searchInput.addEventListener("input", async () => {
+    const query = searchInput.value.trim();
+
+    if (query.length < 3) {
+      searchResults.innerHTML = "";
+      return;
+    }
+
+    const results = await searchCities(query);
+
+    searchResults.innerHTML = getSearchResultsHTML(results);
+    const allSearchResults = document.querySelectorAll(".search-result");
+
+    allSearchResults.forEach((searchResult) => {
+      searchResult.addEventListener("click", () => {
+        const cityName = searchResult.getAttribute("data-city-name");
+        loadDetailView(cityName);
+      });
+    });
+
+    console.log(results);
+  });
 
   editMenu.addEventListener("click", () => {
     menu.classList.toggle("edit-mode");
