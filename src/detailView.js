@@ -7,18 +7,18 @@ import { loadMainMenu } from "./mainMenu";
 import { addFavorite } from "./favorites";
 import { isFavorite } from "./favorites";
 
-export async function loadDetailView(city) {
-  renderLoadingScreen(`Lade Wetter für ${city}...`);
-  const weatherData = await getForecastWeather(city);
-  renderDetailView(weatherData);
-  registerEventListeners(weatherData);
+export async function loadDetailView(cityId, cityName) {
+  renderLoadingScreen(`Lade Wetter für ${cityName}...`);
+  const weatherData = await getForecastWeather(`id:${cityId}`);
+  renderDetailView(weatherData, cityId);
+  registerEventListeners(weatherData, cityId);
 }
 
-function renderDetailView(weatherForView) {
+function renderDetailView(weatherForView, cityId) {
   rootElement.innerHTML =
     '<div class="top-bar">' +
     getBackButtonHTML(weatherForView) +
-    getFavoriteButtonHTML(weatherForView) +
+    getFavoriteButtonHTML(weatherForView, cityId) +
     "</div>" +
     getHeaderHTML(weatherForView) +
     getTodayForecastHTML(weatherForView) +
@@ -132,17 +132,17 @@ function getBackButtonHTML(weatherForView) {
 </button>`;
 }
 
-function getFavoriteButtonHTML(weatherData) {
-  if (isFavorite(weatherData.location.name)) {
+function getFavoriteButtonHTML(weatherData, cityId) {
+  if (isFavorite(cityId)) {
     return "";
   }
-  return `<button class="favorite-button"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  return `<button class="favorite-button" aria-label="Zu Favoriten hinzufügen"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
 </svg>
 </button>`;
 }
 
-function registerEventListeners(weatherData) {
+function registerEventListeners(weatherData, cityId) {
   const backButton = document.querySelector(".back-button");
   const favoriteButton = document.querySelector(".favorite-button");
 
@@ -152,7 +152,7 @@ function registerEventListeners(weatherData) {
 
   if (favoriteButton) {
     favoriteButton.addEventListener("click", () => {
-      addFavorite(weatherData.location.name);
+      addFavorite(cityId);
       favoriteButton.remove();
     });
   }

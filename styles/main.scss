@@ -44,7 +44,7 @@ body {
 
   &.show-background {
     background:
-      linear-gradient(0deg, rgba(0, 0, 0, 02), rgba(0, 0, 0, 0.2)),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
       var(--detail-condition-image);
     background-size: cover;
     background-position: center;

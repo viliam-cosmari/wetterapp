@@ -70,6 +70,10 @@
     &:empty {
       display: none;
     }
+
+    &--hidden {
+      display: none;
+    }
   }
 
   .search-result {
