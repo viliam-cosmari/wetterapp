@@ -10,6 +10,11 @@
   margin: 0;
 }
 
+html,
+body {
+  background-color: $page-background;
+}
+
 body {
   @include largeScreens {
     background-color: $page-background;
